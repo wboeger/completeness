@@ -51,14 +51,11 @@ app.config['SESSION_COOKIE_SECURE'] = True
 db = SQLAlchemy(app)
 
 @app.after_request
-def allow_google_sites_framing(response):
-    # Allow Google Sites to embed this app in an iframe.
-    response.headers['Content-Security-Policy'] = (
-        "frame-ancestors 'self' https://google.com https://*.google.com "
-        "https://*.googleusercontent.com"
-    )
-    # Remove any X-Frame-Options header that would block framing.
-    response.headers.remove('X-Frame-Options')
+def allow_framing(response):
+    # Google Sites' "Embed by URL" check rejects pages that send any
+    # frame-ancestors / X-Frame-Options header, so send neither.
+    response.headers.pop('Content-Security-Policy', None)
+    response.headers.pop('X-Frame-Options', None)
     return response
 
 PESQUISADORES_SHEET_URL = "https://docs.google.com/spreadsheets/d/1adWD1sksMqWhAaLmKC61mV8a3ZeuT-ou/export?format=xlsx"
