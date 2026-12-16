@@ -54,7 +54,8 @@ db = SQLAlchemy(app)
 def allow_google_sites_framing(response):
     # Allow Google Sites to embed this app in an iframe.
     response.headers['Content-Security-Policy'] = (
-        "frame-ancestors 'self' https://sites.google.com https://*.googleusercontent.com"
+        "frame-ancestors 'self' https://google.com https://*.google.com "
+        "https://*.googleusercontent.com"
     )
     # Remove any X-Frame-Options header that would block framing.
     response.headers.remove('X-Frame-Options')
